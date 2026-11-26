@@ -1,0 +1,6 @@
+#!/bin/sh
+# Makes git use this repo's own hooks (.githooks), so commits on every
+# machine are scanned for secrets with gitleaks.
+cd {{ .chezmoi.sourceDir | quote }} || exit 0
+chmod +x .githooks/pre-commit
+git config core.hooksPath .githooks

@@ -1,0 +1,10 @@
+# gitleaks settings for this repo, used by .githooks/pre-commit and by
+# "gitleaks git ." (gitleaks reads this file from the folder it scans).
+title = "dotfiles"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "VS Code keyboard shortcuts such as shift+cmd+down look like API keys"
+paths = ['''dot_config/vscode/keybindings\.json''']

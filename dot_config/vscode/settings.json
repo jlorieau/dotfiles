@@ -1,0 +1,58 @@
+{
+    "editor.cursorBlinking": "solid",
+    "editor.fontSize": 15,
+    "editor.fontFamily": "Fira Code",
+    "editor.fontWeight": "400",
+        // @ $ & 3 <= >= => 
+    "editor.fontLigatures": "'ss05', 'ss03', 'ss02'",
+    "editor.rulers": [
+        88,
+        120
+    ],
+    "git.confirmSync": false,
+    "terminal.integrated.fontSize": 14,
+    "rewrap.wrappingColumn": 80,
+    "workbench.colorTheme": "GitHub Dark",
+    "diffEditor.hideUnchangedRegions.enabled": true,
+    "outline.collapseItems": "alwaysCollapse",
+    "[rust]": {
+        "editor.defaultFormatter": "rust-lang.rust-analyzer",
+        "editor.formatOnSave": true
+    },
+    "[python]": {
+        "editor.defaultFormatter": "ms-python.black-formatter",
+        "editor.formatOnSave": true,
+        "editor.codeActionsOnSave": {
+            "source.organizeImports": "explicit"
+        }
+    },
+    "python.venvPath": "{workspaceFolder}/.hatch",
+    "python.testing.pytestArgs": [
+        "--doctest-modules", 
+        "--doctest-report", "ndiff"
+    ],
+    "python.testing.pytestEnabled": true,
+    "mypy-type-checker.ignorePatterns": [
+        "test_*.py"
+    ],
+    "files.exclude": {
+        "**/__pycache__": true
+    },
+    "[json]": {
+
+        "editor.quickSuggestions": {
+            "strings": true
+        },
+        "editor.suggest.insertMode": "replace",
+        "editor.insertSpaces": true,
+        "editor.tabSize": 2
+    },
+    "editor.minimap.enabled": false,
+    "lldb.suppressUpdateNotifications": true,
+    "manim-sideview.defaultManimPath": "../../manim",
+    "manim-sideview.focusOutputOnRun": false,
+    "cSpell.userWords": [
+        "cheatsheet"
+    ],
+    "http.systemCertificatesNode": true,
+}

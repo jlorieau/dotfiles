@@ -1,0 +1,7 @@
+# Read by every zsh. Points zsh at its folder in ~/.config and loads the
+# environment files there (managed by chezmoi; edit with "chezmoi edit ~/.zshenv").
+export ZDOTDIR="${XDG_CONFIG_HOME:-${HOME}/.config}/zsh"
+for conffile in "${ZDOTDIR}"/env.d/*.zsh(N); do
+    source "${conffile}"
+done
+unset conffile

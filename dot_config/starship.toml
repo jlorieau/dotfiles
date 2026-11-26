@@ -1,0 +1,55 @@
+# Starship prompt (https://starship.rs/config/), laid out like the old
+# powerlevel10k prompt: folder and git on the left; exit status, run time,
+# background jobs and active environments on the right. Plain-text symbols,
+# so no special font is needed.
+
+add_newline = false
+format = "$directory$git_branch$git_state$git_status$character"
+right_format = "$status$cmd_duration$jobs$direnv$python$conda$username$hostname"
+
+[character]
+success_symbol = "[❯](bold green)"
+error_symbol = "[❯](bold red)"
+
+[directory]
+truncation_length = 4
+truncate_to_repo = false
+style = "bold blue"
+
+[git_branch]
+format = "[$branch]($style) "
+style = "bold purple"
+
+[git_status]
+format = '([$all_status$ahead_behind]($style) )'
+
+[status]
+disabled = false
+format = "[✘ $status]($style) "
+
+[cmd_duration]
+min_time = 3_000
+format = "[$duration]($style) "
+
+[jobs]
+format = "[jobs $number]($style) "
+
+[direnv]
+disabled = false
+format = "[direnv]($style) "
+
+[python]
+# Only show an active virtual environment, not the Python version everywhere
+format = '([\($virtualenv\)]($style) )'
+detect_extensions = []
+detect_files = []
+
+[conda]
+format = "[conda $environment]($style) "
+ignore_base = true
+
+[username]
+format = "[$user]($style)@"
+
+[hostname]
+format = "[$hostname]($style) "

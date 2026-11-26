@@ -1,0 +1,17 @@
+# Old links into ~/Code/dotfiles that the chezmoi setup no longer needs.
+# "chezmoi apply" removes them (they are links, so no data is lost).
+.config/README
+.config/hatch/.init.sh
+.config/ntfy/.init.sh
+.config/organize/.init.sh
+.config/sublime/.init.sh
+.config/vscode/.init.sh
+.config/tree-sitter/.init.sh
+.config/tree-sitter/config.json
+.config/matplotlib/fontlist-v330.json
+.local/bin/ffexport
+.local/bin/diff-so-fancy
+
+# organize (no longer used): its config and the macOS link to it
+.config/organize
+Library/Application Support/organize

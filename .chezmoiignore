@@ -1,0 +1,9 @@
+# Files in the source folder that are not installed in your home folder
+README.md
+LICENSE
+Brewfile
+
+# macOS-only settings
+{{- if ne .chezmoi.os "darwin" }}
+Library
+{{- end }}

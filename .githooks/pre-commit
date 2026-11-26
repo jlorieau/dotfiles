@@ -1,0 +1,10 @@
+#!/bin/sh
+# Stops a commit if gitleaks finds something that looks like a secret in the
+# staged changes. This repo is public, so a pushed secret is exposed at once.
+# Settings, including the files it skips, are in .gitleaks.toml.
+# For a false positive only: git commit --no-verify
+if ! command -v gitleaks >/dev/null 2>&1; then
+    echo "pre-commit: gitleaks isn't installed (brew install gitleaks), so the commit was stopped." >&2
+    exit 1
+fi
+exec gitleaks git --pre-commit --staged --redact --no-banner --verbose

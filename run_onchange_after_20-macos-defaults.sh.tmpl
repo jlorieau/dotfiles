@@ -1,0 +1,8 @@
+{{ if eq .chezmoi.os "darwin" -}}
+#!/bin/sh
+# macOS settings (from the old deploy.sh). Reruns when this file changes.
+# Effectively stops the text cursor from blinking.
+defaults write -g NSTextInsertionPointBlinkPeriod -float 10000
+defaults write -g NSTextInsertionPointBlinkPeriodOn -float 10000
+defaults write -g NSTextInsertionPointBlinkPeriodOff -float 10000
+{{ end -}}

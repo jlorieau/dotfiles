@@ -4,10 +4,15 @@
 <dict>
     <key>Label</key>
     <string>com.local.backup-apple-mail</string>
+    <!-- Starts "Backup Apple Mail.app" (built by run_onchange_after_40-...),
+         which runs ~/.local/bin/backup-apple-mail. Full Disk Access is
+         granted to that app, so zsh doesn't need it. -->
     <key>ProgramArguments</key>
     <array>
-        <string>/bin/zsh</string>
-        <string>{{ .chezmoi.homeDir }}/.local/bin/backup-apple-mail</string>
+        <string>/usr/bin/open</string>
+        <string>-W</string>
+        <string>-g</string>
+        <string>{{ .chezmoi.homeDir }}/Applications/Backup Apple Mail.app</string>
     </array>
     <key>StartCalendarInterval</key>
     <dict>

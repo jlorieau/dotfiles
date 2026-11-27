@@ -15,3 +15,6 @@
 # organize (no longer used): its config and the macOS link to it
 .config/organize
 Library/Application Support/organize
+
+# Stray copy installed under a wrong source-file name
+.local/bin/age_executable_backup-apple-mail

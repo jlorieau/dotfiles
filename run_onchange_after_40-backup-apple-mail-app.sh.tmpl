@@ -1,0 +1,30 @@
+{{ if eq .chezmoi.os "darwin" -}}
+#!/bin/sh
+# Builds ~/Applications/Backup Apple Mail.app, a small AppleScript app that
+# runs ~/.local/bin/backup-apple-mail. macOS protects ~/Library/Mail, so the
+# backup needs Full Disk Access: granting it to this app alone is much
+# narrower than granting it to zsh. chezmoi reruns this only when this file
+# changes; after a rebuild, check the app is still allowed in System Settings.
+set -eu
+app="$HOME/Applications/Backup Apple Mail.app"
+tmp=$(mktemp -d)
+src="$tmp/main.applescript"
+cat > "$src" <<'APPLESCRIPT'
+-- Runs the Apple Mail backup. Errors go to the log rather than a dialog.
+try
+	do shell script "exec \"$HOME/.local/bin/backup-apple-mail\" >> \"$HOME/Library/Logs/backup-apple-mail.log\" 2>> \"$HOME/Library/Logs/backup-apple-mail.err\""
+end try
+APPLESCRIPT
+mkdir -p "$HOME/Applications"
+rm -rf "$app"
+/usr/bin/osacompile -o "$app" "$src"
+rm -rf "$tmp"
+# osacompile gives the app no bundle ID. macOS records the Full Disk Access
+# grant against the bundle ID, so without one the grant never matches. Add
+# one, hide the Dock icon, then re-sign (the Info.plist changed).
+id=com.local.backup-apple-mail
+/usr/bin/plutil -replace CFBundleIdentifier -string "$id" "$app/Contents/Info.plist"
+/usr/bin/plutil -replace LSUIElement -bool YES "$app/Contents/Info.plist"
+/usr/bin/codesign --force --sign - --identifier "$id" "$app"
+echo "Built $app. Allow it in System Settings > Privacy & Security > Full Disk Access."
+{{ end -}}

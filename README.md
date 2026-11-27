@@ -129,6 +129,9 @@ that matters. To scan the whole history: `gitleaks git .` from this folder.
 | `run_once_before_00-create-folders.sh` | Creates the cache and data folders zsh uses |
 | `run_onchange_after_20-macos-defaults.sh.tmpl` | macOS settings |
 | `run_once_after_30-git-hooks.sh.tmpl` | Switches on the gitleaks pre-commit hook |
+| `private_dot_local/bin/encrypted_executable_backup-apple-mail.age` | `~/.local/bin/backup-apple-mail`: copies Apple Mail's data to the NAS |
+| `Library/LaunchAgents/com.local.backup-apple-mail.plist.tmpl` | Runs that backup daily at 12:30 |
+| `run_onchange_after_40-backup-apple-mail-app.sh.tmpl` | Builds `~/Applications/Backup Apple Mail.app`, the only thing given Full Disk Access (macOS protects `~/Library/Mail`) |
 | `.githooks/`, `.gitleaks.toml` | The hook and its settings (not installed into the home folder) |
 | `.chezmoiremove` | Old links that `apply` removes |
 | `.chezmoi.toml.tmpl` | Becomes `~/.config/chezmoi/chezmoi.toml` on `chezmoi init` |

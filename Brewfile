@@ -12,10 +12,8 @@ brew "mpv"                          # media player
 
 # development tools
 brew "uv"                           # python versions, environments and packages (replaces python@3.12)
-brew "black"                        # python code formatter
-brew "rust"                         # compiler for the rust language
-brew "rustfmt"                      # rust formatter
-brew "git-secrets"                  # prevents git commits of sensitive info
+brew "ruff"                         # python formatter and linter (replaces black)
+brew "rustup"                       # rust toolchains, incl. rustfmt (replaces brew rust); run "rustup default stable"
 brew "jq"                           # JSON processor
 brew "pygments", link: :overwrite   # syntax highlighter
 cask "visual-studio-code"           # Code IDE
@@ -38,7 +36,6 @@ cask "kitty"                         # terminal emulator
 mas "BetterSnapTool", id: 417375580  # window management
 
 # productivity tools
-brew "texlive"                       # LaTeX distribution
 brew "ispell"                        # international spell checker for editors
 cask "obsidian"                      # note taker and organizer
 cask "syncthing-app"                 # Syncthing file synchronizer
@@ -70,6 +67,7 @@ vscode "ms-vscode.azure-repos"              # Remotely browse and edit any Azure
 vscode "ms-vscode.remote-repositories"      # Remotely browse and edit git repositories
 vscode "rust-lang.rust-analyzer"            # Rust language support for Visual Studio Code
 vscode "stkb.rewrap"                        # Hard word wrapping for comments and other text at a given column
+vscode "charliermarsh.ruff"                # Python formatting and linting with ruff
 
 # Added with the move to chezmoi
 brew "chezmoi"                      # dotfiles manager
@@ -77,8 +75,12 @@ brew "age"                          # encrypts the secrets in the dotfiles
 brew "gitleaks"                     # scans commits for secrets (pre-commit hook)
 brew "starship"                     # shell prompt (replaces powerlevel10k)
 brew "fzf"                          # fuzzy finder: Ctrl-R history, Ctrl-T files
+brew "fd"                           # fast find; used by fzf
+brew "ripgrep"                      # fast grep (rg)
 brew "zoxide"                       # jump to folders with "z"
 brew "direnv"                       # per-folder environments (.envrc)
 brew "diff-so-fancy"                # git diff pager (replaces the submodule)
 brew "git-lfs"                      # used by the lfs filter in git/config
 brew "node"                         # npm, for the Quantum Professor projects
+
+# MacTeX (TeX Live) is installed from https://tug.org/mactex/, not by Homebrew.

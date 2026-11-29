@@ -7,9 +7,12 @@
 
 # tmux
 (( ${+commands[tmux]} )) && {
-    alias tmux="tmux -f ${XDG_CONFIG_HOME}/tmux/tmux.conf"
     alias stmux="tmux new-session 'sudo --login'"
 }
 
 # mpv aliases
 (( ${+commands[mpv]} )) && alias mpvr="find . -atime -24h -type f|xargs mpv"
+
+# In kitty, ssh through "kitten ssh": it copies kitty's terminal definition
+# and shell integration to the other machine
+[[ "${TERM}" = xterm-kitty ]] && (( ${+commands[kitten]} )) && alias ssh="kitten ssh"

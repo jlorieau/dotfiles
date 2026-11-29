@@ -56,6 +56,9 @@ hand, and sign in to the App Store, which the Brewfile's `mas` apps need.
      then add `~/.ssh/id_ed25519.pub` to GitHub and the backup server.
    - **GPG keys:** import them from the password manager with
      `gpg --import`.
+   - **Commit signing:** settings for one machine only go in
+     `~/.config/git/local.config`, which isn't managed here (see the
+     `[include]` at the end of `dot_config/git/config`).
    - **App sign-ins:** Docker Desktop, `gh`, Gemini, LM Studio, VPN.
    - **Project environments:** run `uv sync` or `npm install` in each
      project as you start working on it.
@@ -90,6 +93,7 @@ it from [GitHub](https://github.com/junegunn/fzf).
 | Commit and push | `chezmoi git add -A`, `chezmoi git -- commit -m "…"`, `chezmoi git push` |
 | Get changes made on another machine | `chezmoi update` (pulls from GitHub, then applies) |
 | Open a shell in the source folder | `chezmoi cd` |
+| List Homebrew packages installed but not in the Brewfile | `brew bundle cleanup --file=$(chezmoi source-path)/Brewfile` (add `--force` to uninstall them) |
 
 When adding an app's folder, add only its settings: many apps keep caches,
 logs or databases next to them. Put anything you want skipped in

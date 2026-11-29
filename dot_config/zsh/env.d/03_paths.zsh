@@ -30,5 +30,9 @@ fi
 path=(${HOME}/.local/bin ${HOME}/Code/scripts ${path})
 MANPATH="${XDG_DATA_HOME}/man:${MANPATH}"
 
-# Mactex/texlive paths
-path=(/usr/local/texlive/latest/bin/universal-darwin /usr/local/texlive/2026/bin/universal-darwin ${path})
+# MacTeX: /Library/TeX/texbin always points at the current TeX Live year
+[[ -d /Library/TeX/texbin ]] && path=(/Library/TeX/texbin ${path})
+
+# rustup (Homebrew installs it outside the usual bin folder) and cargo-installed tools
+[[ -d ${HOMEBREW_PREFIX}/opt/rustup/bin ]] && path=(${HOMEBREW_PREFIX}/opt/rustup/bin ${path})
+[[ -d ${CARGO_HOME}/bin ]] && path=(${CARGO_HOME}/bin ${path})

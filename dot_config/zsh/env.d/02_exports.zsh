@@ -1,5 +1,7 @@
 # Preferred editor and pager
-export EDITOR=emacs
+# Open files in a running Emacs; -a '' starts one in the background if needed
+export EDITOR="emacsclient -t -a ''"
+export VISUAL="${EDITOR}"
 export PAGER=less
 
 # XDG basedir spec compliance
@@ -63,6 +65,7 @@ export LSCOLORS="ExGxcxdxcxegedabagacad"
 export ANSIBLE_LOCAL_TEMP="${XDG_RUNTIME_DIR}/ansible/tmp"
 export AWS_CONFIG_FILE="${XDG_CONFIG_HOME}/aws/config"
 export CARGO_HOME="${XDG_DATA_HOME}"/cargo
+export RUSTUP_HOME="${XDG_DATA_HOME}/rustup"
 export DOCKER_CONFIG="${XDG_CONFIG_HOME}/docker"
 export GOPATH="${XDG_DATA_HOME}/go"
 export GEM_HOME="${XDG_DATA_HOME}/gem"

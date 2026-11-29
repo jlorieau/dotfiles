@@ -6,15 +6,10 @@
 [user]
 	name = J Lorieau
 	email = justin@lorieau.com
-	signingKey = ""
 [core]
 	quotepath = false
 	excludesfile = ~/.config/git/ignore
 	pager = diff-so-fancy | less --tabs=4 -RF
-[gpg]
-	program = gpg
-[commit]
-	gpgSign = false
 [tag]
 	forceSignAnnotated = false
 [interactive]
@@ -34,3 +29,22 @@
 	old = red bold
 	new = green bold
 	whitespace = red reverse
+[init]
+	defaultBranch = main
+[pull]
+	ff = only
+[push]
+	autoSetupRemote = true
+[fetch]
+	prune = true
+[diff]
+	algorithm = histogram
+[merge]
+	conflictStyle = zdiff3
+[rerere]
+	enabled = true
+
+# Settings for this machine only, such as commit signing (not managed by
+# chezmoi). Ignored if the file doesn't exist. Keep this section last.
+[include]
+	path = ~/.config/git/local.config

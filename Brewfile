@@ -37,6 +37,7 @@ mas "BetterSnapTool", id: 417375580  # window management
 
 # productivity tools
 brew "ispell"                        # international spell checker for editors
+brew "typst"                         # Typography Latex alternative
 cask "obsidian"                      # note taker and organizer
 cask "syncthing-app"                 # Syncthing file synchronizer
 mas "Keynote", id: 409183694         # presentations
